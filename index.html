@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selamat Hari Ibu</title>
+    <title>Surat Untuk Ibu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -12,97 +16,422 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --pink: #e66a91;
+            --dark-pink: #a63d67;
+            --purple: #7954a1;
+            --text: #56374d;
+        }
+
         body {
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ffe0e9, #fff4df);
-            color: #75404d;
+            min-height: 100svh;
+            font-family: "DM Sans", Arial, sans-serif;
+            color: var(--text);
+            background: linear-gradient(
+                135deg,
+                #e8d5ff,
+                #ffd6e5,
+                #ffe5cb,
+                #e8d5ff
+            );
+            background-size: 300% 300%;
+            animation: backgroundMove 18s ease infinite;
             overflow-x: hidden;
         }
 
-        .card {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 500px;
-            padding: 40px 25px;
-            text-align: center;
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid white;
-            border-radius: 24px;
-            box-shadow: 0 12px 35px rgba(160, 80, 100, 0.15);
+        /* BACKGROUND CAHAYA */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
         }
 
-        .flower {
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: 0.65;
+            animation: floatGlow 9s ease-in-out infinite alternate;
+        }
+
+        .glow-1 {
+            width: 300px;
+            height: 300px;
+            background: #ff8fb8;
+            top: -100px;
+            left: -80px;
+        }
+
+        .glow-2 {
+            width: 350px;
+            height: 350px;
+            background: #b49aff;
+            bottom: -100px;
+            right: -80px;
+            animation-delay: -4s;
+        }
+
+        .glow-3 {
+            width: 220px;
+            height: 220px;
+            background: #fff4c9;
+            top: 40%;
+            right: 10%;
+        }
+
+        .dekorasi {
+            position: absolute;
+            opacity: 0.5;
+            animation: floatDecor 6s ease-in-out infinite;
+        }
+
+        .bunga-1 {
+            top: 8%;
+            left: 8%;
             font-size: 65px;
-            animation: pulse 2s infinite;
+            transform: rotate(-20deg);
+        }
+
+        .bunga-2 {
+            bottom: 8%;
+            right: 7%;
+            font-size: 85px;
+            animation-delay: -2s;
+        }
+
+        .bunga-3 {
+            top: 18%;
+            right: 12%;
+            font-size: 35px;
+            animation-delay: -3s;
+        }
+
+        .bunga-4 {
+            bottom: 12%;
+            left: 10%;
+            font-size: 45px;
+            animation-delay: -1s;
+        }
+
+        /* HALAMAN UTAMA */
+
+        .container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 540px;
+            padding: 35px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.53);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 32px;
+            box-shadow:
+                0 25px 65px rgba(120, 65, 110, 0.16),
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+            animation: cardEnter 1s ease both;
+        }
+
+        .tanggal {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.55);
+            color: var(--dark-pink);
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         h1 {
-            margin: 15px 0;
-            color: #c34d72;
-            font-size: 36px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(38px, 7vw, 58px);
+            line-height: 1.15;
+            color: var(--dark-pink);
+            margin: 18px 0 10px;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
         }
 
         .subtitle {
+            font-size: 15px;
+            color: #76586d;
             line-height: 1.7;
-            margin-bottom: 24px;
         }
 
-        button {
+        /* AMPLOP SURAT */
+
+        .envelope-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 0 20px;
+            perspective: 900px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 240px;
+            height: 155px;
             border: none;
-            border-radius: 30px;
-            padding: 13px 28px;
-            background: #d95d83;
-            color: white;
-            font-size: 16px;
+            border-radius: 8px;
+            background: #e9a0b5;
             cursor: pointer;
-            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 15px 25px rgba(145, 61, 94, 0.22);
+            transition: transform 0.4s ease;
         }
 
-        button:hover {
-            background: #bd4269;
-            transform: scale(1.05);
+        .envelope:hover {
+            transform: translateY(-7px) rotate(-2deg);
         }
 
-        #pesan {
-            margin-top: 25px;
-            padding: 20px;
-            background: #fff0f4;
-            border-radius: 15px;
-            line-height: 1.8;
-            animation: muncul 0.7s ease;
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #f3b3c6, #d77c9c);
         }
 
-        #pesan p + p {
-            margin-top: 14px;
+        .paper {
+            position: absolute;
+            left: 15px;
+            right: 15px;
+            top: 10px;
+            height: 120px;
+            background: #fffaf2;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 12px;
+            color: var(--dark-pink);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 17px;
+            font-style: italic;
+            transition: transform 0.8s ease;
         }
 
-        .hidden {
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #ffc4d5, #e889aa);
+            clip-path: polygon(
+                0 0,
+                50% 55%,
+                100% 0,
+                100% 100%,
+                0 100%
+            );
+            z-index: 2;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 88px;
+            background: linear-gradient(180deg, #ffd6e2, #f19ab7);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.7s ease;
+            z-index: 3;
+        }
+
+        .seal {
+            position: absolute;
+            top: 61px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d95b87, #a73560);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            box-shadow:
+                0 3px 8px rgba(105, 37, 64, 0.3),
+                inset 0 0 0 3px rgba(255, 255, 255, 0.2);
+            z-index: 4;
+            transition: opacity 0.3s;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope.open .paper {
+            transform: translateY(-32px);
+        }
+
+        .envelope.open .seal {
+            opacity: 0;
+        }
+
+        /* TOMBOL */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #e56b94, #b85caa);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 20px rgba(190, 73, 128, 0.3);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(190, 73, 128, 0.4);
+        }
+
+        .btn:focus-visible,
+        .envelope:focus-visible {
+            outline: 3px solid var(--purple);
+            outline-offset: 5px;
+        }
+
+        .hint {
+            font-size: 12px;
+            margin-top: 13px;
+            color: #806a7d;
+        }
+
+        /* ISI SURAT */
+
+        .surat {
             display: none;
+            margin-top: 25px;
+            padding: 26px 22px;
+            text-align: left;
+            background: #fffaf4;
+            border: 1px solid #f0d5c9;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(120, 65, 110, 0.09);
         }
 
-        .heart {
+        .surat.show {
+            display: block;
+            animation: letterEnter 0.8s ease both;
+        }
+
+        .surat h2 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 30px;
+            color: var(--dark-pink);
+            margin-bottom: 8px;
+        }
+
+        .garis {
+            width: 65px;
+            height: 3px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #e66a91, #d9a56e);
+            margin-bottom: 20px;
+        }
+
+        .surat p {
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .pesan-istimewa {
+            padding: 16px;
+            margin: 20px 0;
+            border-left: 4px solid var(--pink);
+            background: #ffe8ee;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .pesan-istimewa strong {
+            display: block;
+            color: var(--dark-pink);
+            margin-bottom: 6px;
+        }
+
+        .pesan-istimewa p {
+            margin-bottom: 0;
+        }
+
+        .penutup {
+            text-align: center;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 21px;
+            font-style: italic;
+            color: var(--dark-pink);
+        }
+
+        /* PARTIKEL BUNGA */
+
+        .particle {
             position: fixed;
-            bottom: -40px;
+            bottom: -50px;
             pointer-events: none;
-            animation: melayang linear forwards;
+            z-index: 5;
+            animation: particleFly linear forwards;
         }
 
-        @keyframes pulse {
+        /* ANIMASI */
+
+        @keyframes backgroundMove {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
             50% {
-                transform: scale(1.1);
+                background-position: 100% 50%;
             }
         }
 
-        @keyframes muncul {
+        @keyframes floatGlow {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                transform: translate(35px, 30px) scale(1.15);
+            }
+        }
+
+        @keyframes floatDecor {
+            0%, 100% {
+                transform: translateY(0) rotate(-10deg);
+            }
+            50% {
+                transform: translateY(-18px) rotate(10deg);
+            }
+        }
+
+        @keyframes cardEnter {
             from {
                 opacity: 0;
-                transform: translateY(15px);
+                transform: translateY(25px);
             }
             to {
                 opacity: 1;
@@ -110,20 +439,54 @@
             }
         }
 
-        @keyframes melayang {
+        @keyframes letterEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
             to {
-                transform: translateY(-110vh) rotate(30deg);
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes particleFly {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-115vh) rotate(360deg);
                 opacity: 0;
             }
         }
 
+        /* RESPONSIVE */
+
         @media (max-width: 480px) {
-            h1 {
-                font-size: 28px;
+            .container {
+                padding: 20px 14px;
             }
 
             .card {
-                padding: 30px 20px;
+                padding: 26px 18px;
+                border-radius: 25px;
+            }
+
+            .surat {
+                padding: 20px 16px;
+            }
+
+            .dekorasi {
+                opacity: 0.25;
+            }
+
+            .bunga-1 {
+                font-size: 40px;
+            }
+
+            .bunga-2 {
+                font-size: 50px;
             }
         }
 
@@ -137,85 +500,166 @@
 </head>
 
 <body>
-    <main class="card">
-        <div class="flower">💐</div>
+    <!-- DEKORASI BACKGROUND -->
+    <div class="background" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
 
-        <h1>Selamat Hari Ibu</h1>
+        <span class="dekorasi bunga-1">🌸</span>
+        <span class="dekorasi bunga-2">🌷</span>
+        <span class="dekorasi bunga-3">🌼</span>
+        <span class="dekorasi bunga-4">🌺</span>
+    </div>
 
-        <p class="subtitle">
-            22 Desember 2026<br>
-            Untuk Ibu tersayang
-        </p>
+    <main class="container">
+        <div class="card">
 
-        <button id="btnBuka" aria-expanded="false" aria-controls="pesan">
-            Buka Pesan 💌
-        </button>
+            <span class="tanggal">22 Desember 2026</span>
 
-        <section id="pesan" class="hidden">
-            <h2>Untuk Ibu ❤️</h2>
+            <h1>Selamat Hari Ibu</h1>
 
-            <p>
-                Terima kasih, Bu, atas semua kasih sayang,
-                doa, dan pengorbanan yang selalu Ibu berikan.
+            <p class="subtitle">
+                Sebuah surat kecil untuk Ibu tersayang
             </p>
 
-            <p>
-                Terima kasih sudah mendampingiku dalam setiap
-                langkah dan selalu menguatkanku saat aku lelah.
+            <!-- AMPLOP INTERAKTIF -->
+            <div class="envelope-area">
+                <button
+                    class="envelope"
+                    id="amplop"
+                    aria-label="Buka atau tutup surat"
+                    aria-expanded="false"
+                    aria-controls="pesan"
+                >
+                    <span class="envelope-back"></span>
+                    <span class="paper">Untuk Ibu</span>
+                    <span class="envelope-front"></span>
+                    <span class="envelope-flap"></span>
+                    <span class="seal">♥</span>
+                </button>
+            </div>
+
+            <button
+                class="btn"
+                id="btnBuka"
+                aria-expanded="false"
+                aria-controls="pesan"
+            >
+                💌 Buka Surat
+            </button>
+
+            <p class="hint" id="petunjuk">
+                Klik amplop atau tombol untuk membuka surat
             </p>
 
-            <p>
-                Semoga Ibu selalu diberikan kesehatan,
-                kebahagiaan, dan umur yang penuh berkah.
-            </p>
+            <!-- ISI SURAT -->
+            <section class="surat" id="pesan">
+                <h2>Untuk Ibu ❤️</h2>
+                <div class="garis"></div>
 
-            <p>
-                Hadiah dariku hanya berupa kabar gembira
-                yaitu lolos asesmen dan masuk tim proyek.
-            </p>
+                <p>
+                    Terima kasih, Bu, atas semua kasih sayang,
+                    doa, dan pengorbanan yang selalu Ibu berikan.
+                </p>
 
-            <p>
-                Aku sayang Ibu. Selamat Hari Ibu! 🌷
-            </p>
-        </section>
+                <p>
+                    Terima kasih sudah mendampingiku dalam setiap
+                    langkah dan selalu menguatkanku saat aku lelah.
+                </p>
+
+                <p>
+                    Semoga Ibu selalu diberikan kesehatan,
+                    kebahagiaan, dan umur yang penuh berkah.
+                </p>
+
+                <div class="pesan-istimewa">
+                    <strong>🎁 Hadiah kecil dariku</strong>
+                    <p>
+                        Hadiah dariku berupa kabar gembira,
+                        yaitu aku berhasil lolos asesmen
+                        dan masuk tim proyek.
+                    </p>
+                </div>
+
+                <div class="penutup">
+                    Aku sayang Ibu.
+                    <br>
+                    Selamat Hari Ibu! 🌷
+                </div>
+            </section>
+
+        </div>
     </main>
 
     <script>
+        const amplop = document.getElementById("amplop");
         const btnBuka = document.getElementById("btnBuka");
         const pesan = document.getElementById("pesan");
+        const petunjuk = document.getElementById("petunjuk");
 
-        btnBuka.addEventListener("click", () => {
-            const tersembunyi = pesan.classList.toggle("hidden");
+        let suratTerbuka = false;
 
-            btnBuka.textContent = tersembunyi
-                ? "Buka Pesan 💌"
-                : "Tutup Pesan";
+        function bukaTutupSurat() {
+            suratTerbuka = !suratTerbuka;
 
-            btnBuka.setAttribute("aria-expanded", !tersembunyi);
+            amplop.classList.toggle("open", suratTerbuka);
+            pesan.classList.toggle("show", suratTerbuka);
 
-            if (!tersembunyi) {
-                buatHati();
+            btnBuka.setAttribute("aria-expanded", suratTerbuka);
+            amplop.setAttribute("aria-expanded", suratTerbuka);
+
+            if (suratTerbuka) {
+                btnBuka.textContent = "💌 Tutup Surat";
+                petunjuk.textContent = "Surat untuk Ibu telah dibuka";
+
+                buatPartikel();
+            } else {
+                btnBuka.textContent = "💌 Buka Surat";
+                petunjuk.textContent =
+                    "Klik amplop atau tombol untuk membuka surat";
             }
-        });
+        }
 
-        function buatHati() {
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        btnBuka.addEventListener("click", bukaTutupSurat);
+        amplop.addEventListener("click", bukaTutupSurat);
+
+        function buatPartikel() {
+            if (
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches
+            ) {
                 return;
             }
 
-            for (let i = 0; i < 20; i++) {
-                const hati = document.createElement("span");
+            const simbol = ["🌸", "🌷", "💗", "✨", "💕"];
 
-                hati.classList.add("heart");
-                hati.textContent = "💗";
-                hati.style.left = Math.random() * 100 + "vw";
-                hati.style.fontSize = 15 + Math.random() * 20 + "px";
-                hati.style.animationDuration = 3 + Math.random() * 3 + "s";
+            for (let i = 0; i < 30; i++) {
+                const partikel = document.createElement("span");
 
-                document.body.appendChild(hati);
+                partikel.classList.add("particle");
+                partikel.setAttribute("aria-hidden", "true");
 
-                hati.addEventListener("animationend", () => {
-                    hati.remove();
+                const index = Math.floor(
+                    Math.random() * simbol.length
+                );
+
+                partikel.textContent = simbol[index];
+
+                partikel.style.left =
+                    Math.random() * 100 + "vw";
+
+                partikel.style.fontSize =
+                    16 + Math.random() * 20 + "px";
+
+                partikel.style.animationDuration =
+                    3 + Math.random() * 3 + "s";
+
+                document.body.appendChild(partikel);
+
+                partikel.addEventListener("animationend", () => {
+                    partikel.remove();
                 });
             }
         }
